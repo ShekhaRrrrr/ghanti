@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>घण्टी - Rastriya Swatantra Party</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* RSP Flag Design Wrapper */
+        .flag-wrapper {
+            background-color: #003893;
+            /* RSP Deep Blue */
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 3/4;
+            /* Flag proportion or card shape */
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 4px solid #fff;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        /* The Green Circle */
+        .green-circle {
+            position: absolute;
+            width: 80%;
+            /* Relative to container */
+            aspect-ratio: 1;
+            background-color: #00A651;
+            /* RSP Green */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .header {
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .logo-subtext {
+            font-size: 16px;
+            font-weight: 500;
+            color: #f0f0f0;
+            margin-top: 5px;
+        }
+
+        .bell-button {
+            background: none;
+            border: none;
+            width: 250px;
+            height: 250px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* The bell itself */
+            font-size: 180px;
+            color: #FFD700;
+            /* Gold Bell */
+            text-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.3));
+        }
+
+        .bell-button:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.5));
+        }
+
+        .bell-button:active {
+            transform: scale(0.95);
+        }
+
+        .bell-button.ringing {
+            animation: ring 2s ease-in-out;
+        }
+
+        /* More complex ring animation for big bell */
+        @keyframes ring {
+            0% {
+                transform: rotate(0);
+            }
+
+            10% {
+                transform: rotate(15deg);
+            }
+
+            20% {
+                transform: rotate(-12deg);
+            }
+
+            30% {
+                transform: rotate(10deg);
+            }
+
+            40% {
+                transform: rotate(-8deg);
+            }
+
+            50% {
+                transform: rotate(6deg);
+            }
+
+            60% {
+                transform: rotate(-4deg);
+            }
+
+            70% {
+                transform: rotate(2deg);
+            }
+
+            80% {
+                transform: rotate(-1deg);
+            }
+
+            100% {
+                transform: rotate(0);
+            }
+        }
+
+        .instruction {
+            color: white;
+            font-size: 18px;
+            margin-top: 20px;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Stars/Sparkles for visual flair */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle-anim {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flag-wrapper">
+        <div class="green-circle">
+            <!-- Circle is purely decorative background for the bell -->
+        </div>
+
+        <div class="content">
+            <div class="header">
+                <span class="logo-text">राष्ट्रिय स्वतन्त्र पार्टी</span>
+                <div class="logo-subtext">Rastriya Swatantra Party</div>
+            </div>
+
+            <button class="bell-button" id="bellButton" aria-label="घण्टी बजाउनुहोस्">
+                🔔
+            </button>
+            <div class="instruction">घण्टी बजाउन यहाँ थिच्नुहोस्</div>
+        </div>
+
+        <div class="footer">
+            मोबाइल हल्लाउनुहोस् वा थिच्नुहोस्
+        </div>
+    </div>
+    <audio id="bellSound" src="pooja-bell-fast-415391.mp3"></audio>
+
+    <script>
+        const bellSound = document.getElementById('bellSound');
+
+        function play() {
+            // Play audio
+            if (bellSound) {
+                bellSound.currentTime = 0;
+                bellSound.play().catch(e => console.error("Audio play failed:", e));
+            }
+
+            // Animation
+            const btn = document.getElementById('bellButton');
+            btn.classList.remove('ringing');
+            void btn.offsetWidth; // trigger reflow
+            btn.classList.add('ringing');
+        }
+
+        document.getElementById('bellButton').addEventListener('click', play);
+
+        // Shake logic
+        if (window.DeviceMotionEvent) {
+            let lastTime = 0;
+            let lastX, lastY, lastZ;
+            let threshold = 15;
+
+            window.addEventListener('devicemotion', (e) => {
+                const now = Date.now();
+                if (now - lastTime > 500) {
+                    const acc = e.accelerationIncludingGravity;
+                    if (!acc) return;
+
+                    if (lastX !== undefined) {
+                        const deltaX = Math.abs(acc.x - lastX);
+                        const deltaY = Math.abs(acc.y - lastY);
+                        const deltaZ = Math.abs(acc.z - lastZ);
+
+                        if (deltaX + deltaY + deltaZ > threshold) {
+                            play();
+                            lastTime = now;
+                        }
+                    }
+                    lastX = acc.x; lastY = acc.y; lastZ = acc.z;
+                }
+            });
+        }
+
+        // iOS Permission wrapper (simplified)
+        if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+            const btn = document.getElementById('bellButton');
+            btn.addEventListener('click', () => {
+                DeviceMotionEvent.requestPermission().catch(console.error);
+            }, { once: true });
+        }
+    </script>
+</body>
+
+</html>
